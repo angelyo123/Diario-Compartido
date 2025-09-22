@@ -23,6 +23,11 @@
         tools:layout="@layout/fragment_home">
 
         <action
+            android:id="@+id/action_HomeFragment_to_CommentFragment"
+            app:destination="@id/CommentFragment" />
+
+
+        <action
             android:id="@+id/action_HomeFragment_to_AddEntryFragment"
             app:destination="@id/AddEntryFragment" />
     </fragment>
@@ -32,4 +37,16 @@
         android:name="com.diariocompartido.AddEntryFragment"
         android:label="Añadir entrada"
         tools:layout="@layout/fragment_add_entry" />
+
+    <fragment
+        android:id="@+id/CommentFragment"
+        android:name="com.diariocompartido.ui.comments.CommentFragment"
+        android:label="Comentarios"
+        tools:layout="@layout/fragment_comment">
+
+    <argument
+        android:name="entryId"
+        app:argType="string"/>
+    </fragment>
+
 </navigation>

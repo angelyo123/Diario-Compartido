@@ -8,5 +8,7 @@ data class Entry(
     val author: String = "",
     val text: String = "",
     val mood: String? = null,
-    val createAt: Long = 0L
+    val createAt: Long = 0L,
+    val likes: List<String> = emptyList(),   // 👈 ids de usuarios que dieron like
+    val commentsCount: Int = 0              // 👈 número de comentarios
 )

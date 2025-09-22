@@ -3,6 +3,7 @@ package com.diariocompartido.ui.home.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.diariocompartido.R
@@ -10,7 +11,10 @@ import com.diariocompartido.domain.model.Entry
 import java.text.SimpleDateFormat
 import java.util.*
 class EntryAdapter(
-    private var items: List<Entry>
+    private var items: List<Entry>,
+    private val onLikeClick: (String) -> Unit,
+    private val onCommentClick: (String) -> Unit
+
 ): RecyclerView.Adapter<EntryAdapter.EntryVH>(){
     class EntryVH(itemView: View): RecyclerView.ViewHolder(itemView){
         val tvAuthorAndDate: TextView= itemView.findViewById(R.id.tvAuthorAndDate)
@@ -29,12 +33,21 @@ class EntryAdapter(
     override fun onBindViewHolder(holder: EntryVH, position: Int) {
         val item = items[position]
         holder.tvText.text = item.text
-
         val date = Date(item.createAt)
         val fmt = SimpleDateFormat("dd MMM, HH:mm", Locale.getDefault())
         holder.tvAuthorAndDate.text = "${item.author} • ${fmt.format(date)}"
-
         holder.tvMood.text = item.mood?.let { "Estado: $it" } ?: ""
+
+        //like
+        holder.itemView.findViewById<Button>(R.id.btnLike).setOnClickListener {
+            onLikeClick(item.id)
+        }
+        holder.itemView.findViewById<TextView>(R.id.tvLikesCount).text= "${item.likes.size} likes"
+
+        //comentario
+        holder.itemView.findViewById<Button>(R.id.btnComment).setOnClickListener {
+            onCommentClick(item.id)
+        }
     }
 
     fun submitList(newItems: List<Entry>) {

@@ -21,4 +21,19 @@ class HomeViewModel : ViewModel() {
             repo.addEntry(entry)
         }
     }
+
+    fun toggleLike(entryId: String, userId: String) {
+        viewModelScope.launch {
+            repo.toggleLike(entryId, userId)
+        }
+    }
+
+    fun addComment(entryId: String, userId: String, text: String) {
+        viewModelScope.launch {
+            repo.addComment(entryId, userId, text)
+        }
+    }
+
+    fun getCommentsFlow(entryId: String) = repo.getCommentsFlow(entryId)
+
 }
