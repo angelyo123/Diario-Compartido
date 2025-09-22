@@ -3,6 +3,7 @@ package com.diariocompartido.ui.home.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.AnimationUtils
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.ListAdapter
@@ -46,10 +47,15 @@ class EntryAdapter(
 
         holder.btnLike.setOnClickListener {
             onLikeClick(item.id)
+
+            //animación suave del like
+            val anim = AnimationUtils.loadAnimation(holder.itemView.context, R.anim.like_bounce)
+            holder.btnLike.startAnimation(anim)
         }
 
         holder.btnComment.setOnClickListener {
             onCommentClick(item.id)
         }
+
     }
 }

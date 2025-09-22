@@ -22,7 +22,7 @@ class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-
+    private var lastListSize = 0 //variable de estado
     private val viewModel: HomeViewModel by activityViewModels()
     private val adapter = EntryAdapter(
         onLikeClick = { entryId ->
@@ -58,6 +58,15 @@ class HomeFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.entries.collectLatest { list ->
                 adapter.submitList(list)
+
+                // 👇 solo hace scroll si hay un nuevo post
+                if (list.size > lastListSize) {
+                    binding.rVentries.post {
+                        binding.rVentries.smoothScrollToPosition(0)
+                    }
+                }
+
+                lastListSize = list.size
             }
         }
 
@@ -68,6 +77,7 @@ class HomeFragment : Fragment() {
             view.layoutParams = params
             insets
         }
+
 
 
     }
