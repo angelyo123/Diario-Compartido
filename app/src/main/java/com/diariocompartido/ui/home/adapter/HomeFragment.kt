@@ -25,18 +25,17 @@ class HomeFragment : Fragment() {
 
     private val viewModel: HomeViewModel by activityViewModels()
     private val adapter = EntryAdapter(
-        emptyList(),
         onLikeClick = { entryId ->
             val prefs = requireContext().getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
             val userName = prefs.getString("user_name", "Anon") ?: "Anon"
             viewModel.toggleLike(entryId, userName)
         },
         onCommentClick = { entryId ->
-            // Navegar al nuevo fragmento de comentarios
             val action = HomeFragmentDirections.actionHomeFragmentToCommentFragment(entryId)
             findNavController().navigate(action)
         }
     )
+
 
 
     override fun onCreateView(

@@ -54,8 +54,10 @@ class CommentFragment : Fragment() {
         }
         val entryId = args.entryId
 
-        adapter = CommentAdapter(emptyList())
-        binding.rvComments.layoutManager = LinearLayoutManager(requireContext())
+        adapter = CommentAdapter()
+        binding.rvComments.layoutManager = LinearLayoutManager(requireContext()) // 👈 Faltaba esto
+        binding.rvComments.adapter = adapter
+
         binding.rvComments.adapter = adapter
 
         // Escucha cambios en comentarios

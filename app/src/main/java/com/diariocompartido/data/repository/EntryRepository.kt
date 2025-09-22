@@ -1,12 +1,15 @@
 package com.diariocompartido.data.repository
 
+import com.diariocompartido.domain.model.Comment
 import com.diariocompartido.domain.model.Entry
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 import org.w3c.dom.Text
+import java.util.UUID
 
 class EntryRepository {
     private val db = FirebaseFirestore.getInstance()
@@ -59,31 +62,38 @@ class EntryRepository {
             .document(entryId)
             .collection("comments")
 
-        val comment = mapOf(
-            "authorId" to userId,
-            "text" to text,
-            "createdAt" to System.currentTimeMillis()
+        val commentId = UUID.randomUUID().toString()
+        val comment = Comment(
+            id = commentId,
+            authorId = userId,
+            text = text,
+            createdAt = System.currentTimeMillis()
         )
-        commentsRef.add(comment).await()
+
+        commentsRef.document(commentId).set(comment).await()
 
         // incrementar contador en la entrada
         val entryRef = db.collection("entries").document(entryId)
         entryRef.update("commentsCount", com.google.firebase.firestore.FieldValue.increment(1)).await()
     }
 
-    fun getCommentsFlow(entryId: String): Flow<List<Map<String, Any>>> = callbackFlow {
+
+    fun getCommentsFlow(entryId: String): Flow<List<Comment>> = callbackFlow {
         val subscription = db.collection("entries")
             .document(entryId)
             .collection("comments")
-            .orderBy("createdAt", com.google.firebase.firestore.Query.Direction.ASCENDING)
+            .orderBy("createdAt", Query.Direction.ASCENDING)
             .addSnapshotListener { snapshot, error ->
                 if (error != null) {
                     close(error)
                     return@addSnapshotListener
                 }
-                val list = snapshot?.documents?.map { it.data ?: emptyMap() } ?: emptyList()
+                val list = snapshot?.documents
+                    ?.mapNotNull { it.toObject(Comment::class.java) } ?: emptyList()
                 trySend(list)
             }
         awaitClose { subscription.remove() }
     }
+
+
 }

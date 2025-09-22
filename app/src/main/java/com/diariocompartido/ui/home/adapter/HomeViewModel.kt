@@ -34,6 +34,6 @@ class HomeViewModel : ViewModel() {
         }
     }
 
-    fun getCommentsFlow(entryId: String) = repo.getCommentsFlow(entryId)
+    fun getCommentsFlow(entryId: String) = repo.getCommentsFlow(entryId) // Flow<List<Comment>>
 
 }
