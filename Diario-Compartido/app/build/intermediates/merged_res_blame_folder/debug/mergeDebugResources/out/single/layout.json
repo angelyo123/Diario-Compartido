@@ -1,0 +1,42 @@
+[
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\fragment_onboarding.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\fragment_onboarding.xml"
+    },
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\item_comment.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\item_comment.xml"
+    },
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\fragment_comment.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\fragment_comment.xml"
+    },
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\item_entry.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\item_entry.xml"
+    },
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\fragment_home.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\fragment_home.xml"
+    },
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\content_onboarding.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\content_onboarding.xml"
+    },
+    {
+        "merged": "com.diariocompartido.app-mergeDebugResources-4:/layout/fragment_add_entry.xml",
+        "source": "com.diariocompartido.app-main-7:/layout/fragment_add_entry.xml"
+    },
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\activity_onboarding.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\activity_onboarding.xml"
+    },
+    {
+        "merged": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-mergeDebugResources-4:\\layout\\fragment_add_entry.xml",
+        "source": "C:\\Users\\macaa\\.gradle\\daemon\\8.13\\com.diariocompartido.app-main-7:\\layout\\fragment_add_entry.xml"
+    }
+]

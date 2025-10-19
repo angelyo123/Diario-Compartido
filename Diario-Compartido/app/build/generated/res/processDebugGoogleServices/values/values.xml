@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">867664305568</string>
+    <string name="google_api_key" translatable="false">AIzaSyBnF_wXPOPHWB00qNE2SqTI_BCU71HPHGo</string>
+    <string name="google_app_id" translatable="false">1:867664305568:android:06ba06d7500afeb7ad58c5</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBnF_wXPOPHWB00qNE2SqTI_BCU71HPHGo</string>
+    <string name="google_storage_bucket" translatable="false">diariocompartido-2a355.firebasestorage.app</string>
+    <string name="project_id" translatable="false">diariocompartido-2a355</string>
+</resources>

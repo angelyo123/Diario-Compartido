@@ -1,0 +1,48 @@
+<navigation
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/nav_graph"
+app:startDestination="@id/OnboardingFragment" >
+<fragment
+    android:id="@+id/OnboardingFragment"
+    android:name="com.diariocompartido.ui.onboarding.OnboardingFragment"
+    android:label="@string/onb_title"
+    tools:layout="@layout/fragment_onboarding" >
+
+    <action
+        android:id="@+id/action_OnboardingFragment_to_HomeFragment"
+        app:destination="@id/HomeFragment" />
+
+</fragment>
+<fragment
+    android:id="@+id/HomeFragment"
+    android:name="com.diariocompartido.ui.home.adapter.HomeFragment"
+    android:label="@string/home_title"
+    tools:layout="@layout/fragment_home" >
+
+    <action
+        android:id="@+id/action_HomeFragment_to_CommentFragment"
+        app:destination="@id/CommentFragment" />
+    <action
+        android:id="@+id/action_HomeFragment_to_AddEntryFragment"
+        app:destination="@id/AddEntryFragment" />
+
+</fragment>
+<fragment
+    android:id="@+id/AddEntryFragment"
+    android:name="com.diariocompartido.AddEntryFragment"
+    android:label="Añadir entrada"
+    tools:layout="@layout/fragment_add_entry" />
+<fragment
+    android:id="@+id/CommentFragment"
+    android:name="com.diariocompartido.ui.comments.CommentFragment"
+    android:label="Comentarios"
+    tools:layout="@layout/fragment_comment" >
+
+    <argument
+        android:name="entryId"
+        app:argType="string" />
+
+</fragment>
+</navigation>

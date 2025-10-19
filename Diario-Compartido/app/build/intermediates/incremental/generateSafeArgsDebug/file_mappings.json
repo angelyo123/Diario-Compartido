@@ -1,0 +1,1 @@
+[{"navFile":"src\\main\\res\\navigation\\nav_graph.xml","javaFiles":["com.diariocompartido.ui.onboarding.OnboardingFragmentDirections","com.diariocompartido.ui.home.adapter.HomeFragmentDirections","com.diariocompartido.ui.comments.CommentFragmentArgs"]}]
