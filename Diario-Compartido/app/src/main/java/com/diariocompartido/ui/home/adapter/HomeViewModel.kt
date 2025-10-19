@@ -1,9 +1,11 @@
 package com.diariocompartido.ui.home.adapter
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.diariocompartido.data.repository.EntryRepository
 import com.diariocompartido.domain.model.Entry
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -35,5 +37,13 @@ class HomeViewModel : ViewModel() {
     }
 
     fun getCommentsFlow(entryId: String) = repo.getCommentsFlow(entryId) // Flow<List<Comment>>
+
+    fun addEntryWithImage(entry: Entry, imageUri: Uri?): kotlinx.coroutines.Deferred<Result<Unit>> {
+        return viewModelScope.async {
+            repo.addEntryWithImage(entry, imageUri)
+        }
+    }
+
+
 
 }

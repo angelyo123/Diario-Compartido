@@ -9,12 +9,12 @@ object EntryDiffCallback : DiffUtil.ItemCallback<Entry>() {
     }
 
     override fun areContentsTheSame(oldItem: Entry, newItem: Entry): Boolean {
-        // 👇 compara solo lo visible en la UI
+        //compara solo lo visible en la UI
         return oldItem.text == newItem.text &&
                 oldItem.mood == newItem.mood &&
                 oldItem.author == newItem.author &&
                 oldItem.createAt == newItem.createAt &&
                 oldItem.commentsCount == newItem.commentsCount &&
-                oldItem.likes.size == newItem.likes.size // ⚡ solo el número, no la lista entera
+                oldItem.likes.size == newItem.likes.size //solo el número, no la lista entera
     }
 }

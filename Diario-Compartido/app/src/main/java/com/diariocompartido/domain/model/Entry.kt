@@ -9,6 +9,8 @@ data class Entry(
     val text: String = "",
     val mood: String? = null,
     val createAt: Long = 0L,
-    val likes: List<String> = emptyList(),   // 👈 ids de usuarios que dieron like
-    val commentsCount: Int = 0              // 👈 número de comentarios
+    val likes: List<String> = emptyList(),
+    val commentsCount: Int = 0,
+    val imageUrl: String? = null,     // 👈 nueva: foto
+    val location: String? = null      // 👈 nueva: ubicación (texto tipo "Lima, Perú")
 )

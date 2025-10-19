@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:867664305568:android:334a7d0b6586e6ecad58c5",
+        "android_client_info": {
+          "package_name": "com.angel.diario"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnF_wXPOPHWB00qNE2SqTI_BCU71HPHGo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:867664305568:android:06ba06d7500afeb7ad58c5",
         "android_client_info": {
           "package_name": "com.diariocompartido"
